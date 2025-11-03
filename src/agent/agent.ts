@@ -77,10 +77,12 @@ export class Agent {
       model: this.provider.languageModel(modelId),
       tools: {
         ...tools,
-        computer,
       },
       messages: getMessages({ prompt, messages }),
     };
+    if (computer) {
+      config.tools.computer = computer;
+    }
 
     let result: Result<GenerateTextResult<ToolSet, unknown> | undefined>;
     try {

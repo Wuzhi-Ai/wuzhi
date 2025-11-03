@@ -79,7 +79,7 @@ export type GenerateStreamParams = VercelStreamTextParams & {
 /** Parameters for generating text using the agent. */
 export type GenerateTextParams = VercelGenerateTextParams & {
   tools?: Tool[];
-  computer: ComputerTool;
+  computer?: ComputerTool;
   /** The model ID to use for generation. */
   modelId?: string;
 };
